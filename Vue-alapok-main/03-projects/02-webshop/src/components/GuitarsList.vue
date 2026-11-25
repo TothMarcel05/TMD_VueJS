@@ -1,13 +1,12 @@
 <script setup>
-import { useGuitarStore } from './store/guitars.js'
+import { useGuitarStore } from '@/store/guitars.js'
 import { onMounted } from 'vue';
-import GuitarItem from  './gUITARiTEM.VUE';
+import GuitarItem from  './GuitarItem.vue';
 
 const {guitars, fetchGuitars} = useGuitarStore()
 
 onMounted(async () =>{
     await fetchGuitars()
-    console.log(guitars.value)
 })
 </script>
 

@@ -16,7 +16,7 @@ onMounted(async() => {
 <div>
   <MainNavigation/>
   <main>
-    
+    <router-view></router-view>
   </main>
 </div>
 </template>
