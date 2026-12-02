@@ -12,6 +12,7 @@ onMounted(async () =>{
 
 <template>
     <div class="guitars">
+         <h1>Guitars</h1>
         <GuitarItem v-for="guitar in guitars" :key = "guitar.id" :guitar="guitar"/>
     </div>
 </template>
