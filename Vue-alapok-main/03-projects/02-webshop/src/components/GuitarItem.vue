@@ -5,7 +5,7 @@ import GuitarDescription from './GuitarDescription.vue';
 import GuitarPrice from './GuitarPrice.vue';
 import GuitarRating from './GuitarRating.vue';
 import GuitarStock from './GuitarStock.vue';
-import CartButton from './CartBUtton.vue';
+import CartButton from './CartButton.vue';
 
 defineProps({
     guitar: {
@@ -26,7 +26,7 @@ defineProps({
             <GuitarPrice :guitarprice="guitar.price"/>
             <GuitarRating :guitarrating="guitar.rating"/>
             <GuitarStock :guitarstock="guitar.stock"/>
-            <CartButton v-if="guitar.stock > 0"/>
+            <CartButton v-if="guitar.stock > 0" :guitar="guitar"/>
         </div>
     </div>
 </template>

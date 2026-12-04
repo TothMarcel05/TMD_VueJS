@@ -1,6 +1,6 @@
 <script setup>
-import { ref } from 'vue';
-defineProps({
+import { ref, watch } from 'vue';
+const props = defineProps({
     guitar: {
         type: Object,
         required: true
@@ -8,11 +8,26 @@ defineProps({
 })
 
 const count = ref(0);
+
+watch (count, () => {
+    const minCount = 0;
+    const maxCount = props.guitar.stock;
+    if (count.value < minCount) {
+        count.value = minCount;
+    } else if (count.value > maxCount) {
+        count.value = maxCount;
+    }
+});
+
 function handleDecreaseCountClick(){
-    count.value--;
+    if (count.value > 0) {
+        count.value--;
+    }
 }
 function handleIncreaseCountClick(){
-    count.value++;
+    if (count.value < props.guitar.stock) {
+        count.value++;
+    }
 }
 </script>
 
@@ -34,5 +49,6 @@ button{
 }
 input{ 
     padding: 0.5rem;
+    width: 1rem;
 }
 </style>
