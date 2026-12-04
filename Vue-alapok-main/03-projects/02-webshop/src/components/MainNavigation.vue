@@ -2,7 +2,6 @@
 import { RouterLink } from 'vue-router';
 </script>
 
-
 <template>
     <nav class="nav">
         <ul class="nav-list">
@@ -11,9 +10,10 @@ import { RouterLink } from 'vue-router';
                  <router-link :to="{name: 'guitarsList'}">Guitars</router-link>
             </li>
             <li>
-                 <router-link :to="{name: 'cart'}">Cart</router-link>
+                 <router-link class="cart" :to="{name: 'cart'}">Cart</router-link>
             </li>
         </ul>
+
     </nav>
 </template>
 
@@ -27,4 +27,11 @@ import { RouterLink } from 'vue-router';
     display: flex;
     justify-content: space-evenly;
 }
+
+.cart{
+    align-items: right;
+}
+
+
+
 </style>
